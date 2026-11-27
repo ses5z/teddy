@@ -12,6 +12,7 @@ import { Dashboard } from './screens/Dashboard';
 import { Home } from './screens/Home';
 import { CoursesScreen, EventsScreen, RulesScreen } from './screens/InfoScreens';
 import { Login } from './screens/Login';
+import { PrivacyPolicy } from './screens/PrivacyPolicy';
 import { Settings } from './screens/Settings';
 import { StudyMode } from './screens/StudyMode';
 import { Welcome } from './screens/Welcome';
@@ -62,6 +63,7 @@ export function App() {
           <Route path="/announcements" element={<AnnouncementsScreen />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
