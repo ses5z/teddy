@@ -36,6 +36,8 @@ export interface ChatRequest {
   language: Language;
   /** Set when the chat was opened from a course page */
   courseId?: number;
+  /** The student's own name, removed from the question before it reaches the AI */
+  userName?: string;
 }
 
 export interface ChatSource {
@@ -52,6 +54,10 @@ export interface ChatResponse {
   /** false when TEDDY does not know and redirects the student */
   confident: boolean;
   dataSource: DataSource;
+  /** Set by the chat route: false when the message was not stored (sensitive topic or history off) */
+  saved?: boolean;
+  /** true when the question touched a sensitive topic; such messages are never stored */
+  sensitive?: boolean;
 }
 
 // Sample data shapes (shared/data/*.json)
@@ -303,4 +309,58 @@ export interface CalendarResponse {
   /** Official calendar page and when its copy was taken */
   sourceUrl: string;
   lastFetchedAt: string;
+}
+
+// Privacy and consent
+
+export type ConsentChoice = 'history' | 'no_history';
+
+export interface PrivacySettings {
+  /** Keep chats on the server for 30 days */
+  chatHistory: boolean;
+  /** Opt-in, off by default */
+  personalized: boolean;
+  /** Send anonymous feedback (thumbs up/down) */
+  improve: boolean;
+}
+
+export interface ConsentRecord {
+  userId: string;
+  choice: ConsentChoice;
+  /** ISO timestamp */
+  timestamp: string;
+  policyVersion: string;
+}
+
+export interface StoredChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  /** ISO timestamp */
+  at: string;
+  source?: ChatSource | null;
+  confident?: boolean;
+  dataSource?: DataSource;
+}
+
+export interface PrivacyState {
+  policyVersion: string;
+  consent: ConsentRecord | null;
+  settings: PrivacySettings;
+  /** true when there is no consent for the current policy version */
+  needsConsent: boolean;
+}
+
+export interface PrivacyExport {
+  exportedAt: string;
+  userId: string;
+  consents: ConsentRecord[];
+  settings: PrivacySettings;
+  chats: StoredChatMessage[];
+}
+
+/** Per-course question totals for instructors. No question text, no user ids. */
+export interface CourseUsageStats {
+  courseId: number | null;
+  questions: number;
 }

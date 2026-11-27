@@ -7,6 +7,7 @@ import { announcementsRouter, assignmentsRouter, coursesRouter, refreshRouter } 
 import { calendarRouter } from './routes/calendar';
 import { dataRouter } from './routes/data';
 import { moodleRouter } from './routes/moodle';
+import { privacyRouter } from './routes/privacy';
 import { studyRouter } from './routes/study';
 import { aiMode } from './services/ai/aiService';
 
@@ -40,6 +41,7 @@ app.use('/api/announcements', announcementsRouter);
 app.use('/api/assignments', assignmentsRouter);
 app.use('/api/refresh', refreshRouter);
 app.use('/api/ai/study', studyRouter);
+app.use('/api/privacy', privacyRouter);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'not_found' });

@@ -14,3 +14,6 @@ client/public/brand/*
 
 # Yerel ajan tanımları
 .claude/agents/
+
+# Local privacy store: consents, chat history, logs
+server/.data/
