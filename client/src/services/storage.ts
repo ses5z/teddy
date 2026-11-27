@@ -18,6 +18,27 @@ export function save<T>(key: string, value: T): void {
   }
 }
 
+export function remove(key: string): void {
+  try {
+    localStorage.removeItem(PREFIX + key);
+  } catch {
+    // Storage blocked.
+  }
+}
+
+/** Everything TEDDY stored on this device, for the data export. */
+export function loadAll(): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  try {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith(PREFIX))
+      .forEach((key) => (result[key.slice(PREFIX.length)] = load(key.slice(PREFIX.length), null)));
+  } catch {
+    // Storage blocked.
+  }
+  return result;
+}
+
 /** Removes everything TEDDY stored on this device. */
 export function clearAll(): void {
   try {

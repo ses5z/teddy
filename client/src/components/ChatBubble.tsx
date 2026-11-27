@@ -1,15 +1,34 @@
-import { AlertTriangle, ThumbsDown, ThumbsUp, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { AlertTriangle, Flag, ShieldOff, ThumbsDown, ThumbsUp, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import type { ChatMessage } from '../types';
+import { Button } from './Button';
 import { SourceTag } from './SourceTag';
 
 interface ChatBubbleProps {
   message: ChatMessage;
   onFeedback: (id: string, feedback: 'up' | 'down') => void;
+  onReport: (id: string, reason: string) => Promise<void>;
 }
 
-export function ChatBubble({ message, onFeedback }: ChatBubbleProps) {
+const REASONS = ['wrong', 'harmful', 'privacy', 'other'] as const;
+
+export function ChatBubble({ message, onFeedback, onReport }: ChatBubbleProps) {
   const { t } = useSettings();
+  const [reporting, setReporting] = useState(false);
+  const [reason, setReason] = useState<(typeof REASONS)[number]>('wrong');
+  const [reportState, setReportState] = useState<'idle' | 'sending' | 'error'>('idle');
+
+  const sendReport = async () => {
+    setReportState('sending');
+    try {
+      await onReport(message.id, reason);
+      setReporting(false);
+      setReportState('idle');
+    } catch {
+      setReportState('error');
+    }
+  };
 
   if (message.role === 'user') {
     return (
@@ -50,11 +69,63 @@ export function ChatBubble({ message, onFeedback }: ChatBubbleProps) {
       )}
       <p className="whitespace-pre-wrap">{message.text}</p>
       {message.source && <SourceTag source={message.source} dataSource={message.dataSource} />}
+      {message.sensitive && (
+        <p className="mt-1 flex items-center gap-1 text-muted">
+          <ShieldOff size={14} aria-hidden="true" />
+          {t('chat.notSaved')}
+        </p>
+      )}
       {!message.failed && (
-        <div className="mt-1 flex gap-1">
+        <div className="mt-1 flex flex-wrap items-center gap-1">
           {feedbackButton('up', ThumbsUp, t('chat.feedbackUp'))}
           {feedbackButton('down', ThumbsDown, t('chat.feedbackDown'))}
+          {message.reported ? (
+            <span role="status" className="px-2 text-muted">
+              {t('chat.reported')}
+            </span>
+          ) : (
+            !reporting && (
+              <button
+                type="button"
+                onClick={() => setReporting(true)}
+                className="flex min-h-11 cursor-pointer items-center gap-1 rounded px-2 text-muted underline"
+              >
+                <Flag size={16} aria-hidden="true" />
+                {t('chat.report')}
+              </button>
+            )
+          )}
         </div>
+      )}
+      {reporting && !message.reported && (
+        <fieldset className="mt-2 flex flex-col gap-1">
+          <legend className="font-semibold">{t('chat.reportReason')}</legend>
+          {REASONS.map((value) => (
+            <label key={value} className="flex min-h-11 items-center gap-2">
+              <input
+                type="radio"
+                className="size-5"
+                name={`report-${message.id}`}
+                checked={reason === value}
+                onChange={() => setReason(value)}
+              />
+              {t(`chat.reason.${value}`)}
+            </label>
+          ))}
+          {reportState === 'error' && (
+            <p role="alert" className="font-semibold text-accent">
+              {t('chat.reportError')}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button disabled={reportState === 'sending'} onClick={() => void sendReport()}>
+              {t('chat.reportSend')}
+            </Button>
+            <Button variant="secondary" onClick={() => setReporting(false)}>
+              {t('chat.reportCancel')}
+            </Button>
+          </div>
+        </fieldset>
       )}
     </li>
   );

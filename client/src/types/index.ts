@@ -28,6 +28,11 @@ export interface ChatMessage {
   dataSource?: DataSource;
   failed?: boolean;
   feedback?: 'up' | 'down';
+  /** The server did not keep this exchange (sensitive topic or history off) */
+  notSaved?: boolean;
+  /** Sensitive topic: the reply shows "This message was not saved." */
+  sensitive?: boolean;
+  reported?: boolean;
 }
 
 export interface StudyRecord {

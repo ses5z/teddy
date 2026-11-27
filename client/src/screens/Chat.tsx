@@ -3,13 +3,17 @@ import { X } from 'lucide-react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { ChatBubble } from '../components/ChatBubble';
+import { ConsentScreen } from '../components/ConsentScreen';
+import { PrivacyNotice } from '../components/PrivacyNotice';
 import { useChat } from '../context/ChatContext';
+import { usePrivacy } from '../context/PrivacyContext';
 import { api } from '../services/api';
 import { useSettings } from '../context/SettingsContext';
 
 export function Chat() {
   const { t, settings } = useSettings();
-  const { messages, typing, send, setFeedback, reset } = useChat();
+  const { messages, typing, send, setFeedback, report, reset } = useChat();
+  const { state, needsConsent } = usePrivacy();
   const [draft, setDraft] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
@@ -21,13 +25,14 @@ export function Chat() {
   const handledKey = useRef<string | null>(null);
 
   // A question handed over from Home. The key guards against StrictMode's double run.
+  // It waits until the student has made a consent choice.
   useEffect(() => {
     const question = (location.state as { question?: string } | null)?.question;
-    if (!question || handledKey.current === location.key) return;
+    if (!question || needsConsent || handledKey.current === location.key) return;
     handledKey.current = location.key;
     void send(question);
     navigate(location.pathname + location.search, { replace: true, state: null });
-  }, [location, navigate, send]);
+  }, [location, navigate, send, needsConsent]);
 
   useEffect(() => {
     if (courseId == null) {
@@ -56,6 +61,10 @@ export function Chat() {
     void send(question, courseId);
   };
 
+  if (needsConsent) {
+    return state === null ? <p role="status">{t('consent.loading')}</p> : <ConsentScreen />;
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <header className="flex items-center justify-between gap-2">
@@ -83,7 +92,7 @@ export function Chat() {
 
       <ul aria-live="polite" aria-relevant="additions" className="flex flex-col gap-3">
         {messages.map((message) => (
-          <ChatBubble key={message.id} message={message} onFeedback={setFeedback} />
+          <ChatBubble key={message.id} message={message} onFeedback={setFeedback} onReport={report} />
         ))}
       </ul>
 
@@ -95,6 +104,7 @@ export function Chat() {
       <div ref={endRef} />
 
       <form onSubmit={submit} className="sticky bottom-[calc(var(--mobile-nav-height)+0.5rem)] flex gap-2 md:bottom-4">
+        <PrivacyNotice />
         <label htmlFor="chat-input" className="sr-only">
           {t('chat.inputLabel')}
         </label>

@@ -6,20 +6,27 @@ import type {
   Assignment,
   CalendarResponse,
   CourseDetail,
+  ConsentChoice,
+  ConsentRecord,
   CourseListItem,
   Importance,
   Language,
   MoodleProfile,
   MoodleStatus,
+  PrivacyExport,
+  PrivacySettings,
+  PrivacyState,
   Sourced,
   StudyExplanationResponse,
   StudyHintResponse,
   StudyPracticeResponse,
   StudySample,
   StudyStartRequest,
+  StoredChatMessage,
   StudyStartResponse,
   UpcomingItem,
 } from '@teddy/shared';
+import { load } from './storage';
 
 // The only module that talks to the network, and only to our own backend.
 // Longer than the server's own limits, so the UI can never wait forever.
@@ -31,19 +38,28 @@ export class ApiError extends Error {
   }
 }
 
+/** Random id created at the consent choice. Not linked to the student's name or Moodle account. */
+export const USER_ID_KEY = 'uid';
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+  const userId = load<string | null>(USER_ID_KEY, null);
+  const headers = new Headers(init?.headers);
+  if (userId) headers.set('X-Teddy-User', userId);
+  const res = await fetch(`/api${path}`, { ...init, headers, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   if (!res.ok) throw new ApiError(res.status);
+  if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
 
-function post<T>(path: string, body?: unknown): Promise<T> {
+function send<T>(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
   return request<T>(path, {
-    method: 'POST',
+    method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body ?? {}),
   });
 }
+
+const post = <T>(path: string, body?: unknown) => send<T>('POST', path, body);
 
 export const api = {
   calendar: (language: Language) => request<CalendarResponse>(`/calendar?lang=${language}`),
@@ -73,4 +89,13 @@ export const api = {
   studyHint: (id: string) => post<StudyHintResponse>(`/ai/study/${id}/hint`),
   studyExplanation: (id: string) => post<StudyExplanationResponse>(`/ai/study/${id}/explanation`, { confirmed: true }),
   studyPractice: (id: string) => post<StudyPracticeResponse>(`/ai/study/${id}/practice`),
+  privacyState: () => request<PrivacyState>('/privacy/state'),
+  consent: (choice: ConsentChoice) => post<ConsentRecord>('/privacy/consent', { choice }),
+  updatePrivacy: (patch: Partial<PrivacySettings>) => send<PrivacySettings>('PUT', '/privacy/settings', patch),
+  chatHistory: () => request<StoredChatMessage[]>('/privacy/history'),
+  clearChatHistory: () => send<void>('DELETE', '/privacy/history'),
+  exportData: () => request<PrivacyExport>('/privacy/export'),
+  deleteData: () => send<void>('DELETE', '/privacy/data'),
+  report: (answer: string, reason: string) => post<void>('/privacy/report', { answer, reason }),
+  feedback: (rating: 'up' | 'down') => post<void>('/privacy/feedback', { rating }),
 };
