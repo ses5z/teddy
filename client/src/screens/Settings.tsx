@@ -3,9 +3,9 @@ import type { HealthResponse, MoodleStatus } from '@teddy/shared';
 import { AlertTriangle, CheckCircle2, Unplug } from 'lucide-react';
 import { Button } from '../components/Button';
 import { OptionGroup } from '../components/OptionGroup';
+import { PrivacySettingsSection } from '../components/PrivacySettingsSection';
 import { useSettings } from '../context/SettingsContext';
 import { api } from '../services/api';
-import { clearAll } from '../services/storage';
 
 export function Settings() {
   const { t, settings, update } = useSettings();
@@ -13,14 +13,6 @@ export function Settings() {
 
   const [moodle, setMoodle] = useState<MoodleStatus | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-
-  const [confirmingReset, setConfirmingReset] = useState(false);
-
-  // Full reload so every provider starts again from empty storage.
-  const resetData = () => {
-    clearAll();
-    window.location.href = '/welcome';
-  };
 
   const refresh = async () => {
     setRefreshing(true);
@@ -127,25 +119,7 @@ export function Settings() {
         </p>
       </section>
 
-      <section>
-        <h2 className="mb-2 font-semibold">{t('settings.data')}</h2>
-        <p className="mb-3 text-muted">{t('settings.resetInfo')}</p>
-        {confirmingReset ? (
-          <div role="group" aria-label={t('settings.resetConfirm')}>
-            <p className="mb-2 font-semibold text-accent">{t('settings.resetConfirm')}</p>
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={resetData}>{t('settings.resetYes')}</Button>
-              <Button variant="secondary" onClick={() => setConfirmingReset(false)}>
-                {t('settings.resetNo')}
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <Button variant="secondary" onClick={() => setConfirmingReset(true)}>
-            {t('settings.reset')}
-          </Button>
-        )}
-      </section>
+      <PrivacySettingsSection />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Sourced, UpcomingItem } from '@teddy/shared';
 import { Link } from 'react-router-dom';
 import { DataSourceBadge } from '../components/SourceTag';
+import { usePrivacy } from '../context/PrivacyContext';
 import { useSettings } from '../context/SettingsContext';
 import { useStudyStats } from '../hooks/useStudyStats';
 import { api } from '../services/api';
@@ -24,6 +25,7 @@ function groupBy(records: StudyRecord[], key: (record: StudyRecord) => string) {
 export function Dashboard() {
   const { t, settings } = useSettings();
   const { records } = useStudyStats();
+  const personalized = usePrivacy().state?.settings.personalized ?? false;
   const lang = settings.language;
   const [upcoming, setUpcoming] = useState<Sourced<UpcomingItem[]> | 'error' | null>(null);
 
@@ -64,11 +66,14 @@ export function Dashboard() {
 
   const items = upcoming && upcoming !== 'error' ? upcoming.data : [];
   const nextExam = items.find((item) => item.type === 'exam');
-  const suggestion = hardTopics[0]
-    ? t('dashboard.suggestTopic', { course: hardTopics[0].code, topic: hardTopics[0].topic })
-    : nextExam
-      ? t('dashboard.suggestExam', { course: nextExam.courseCode, days: daysUntil(nextExam.date) })
-      : t('dashboard.suggestStart');
+  // Suggestions built from the student's own records are opt-in.
+  const suggestion = !personalized
+    ? t('dashboard.personalizedOff')
+    : hardTopics[0]
+      ? t('dashboard.suggestTopic', { course: hardTopics[0].code, topic: hardTopics[0].topic })
+      : nextExam
+        ? t('dashboard.suggestExam', { course: nextExam.courseCode, days: daysUntil(nextExam.date) })
+        : t('dashboard.suggestStart');
 
   const formatHints = (value: number) =>
     value.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
