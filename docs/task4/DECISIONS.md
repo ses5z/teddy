@@ -23,3 +23,6 @@ Yusuf approved the plan on 24 Dec 2026 and asked for no further questions. Each 
 | 17 | The PPTX uses Arial; the PDF keeps Space Grotesk and Inter. | The Task 3 fonts are missing on most computers and PowerPoint would replace them. |
 | 18 | The teacher dashboard was not built. | Optional in the plan. It needs access control first (gap in D1). |
 | 19 | The integrity check reads the whole message; "solve this question" without a graded-work word or "for me" still passes. | Study Mode exists for such questions, so blocking them would stop normal use. Negated requests ("don't write my essay") also pass. |
+| 20 | D4 was reworked for one speaker: 7 slides, about 5:40, live demo 70 seconds. | Yusuf presents alone and asked for 5-6 minutes. The research table, the full gap list and the test details stay in D1 and D2. |
+| 21 | Slide 5 shows both demo screenshots and is a short recap when the demo works. | One slide serves as the backup without a slide to skip. |
+| 22 | The course is shown as TEDU109. | It is the code in the README and on the About screen; the Task 3 files show no course. |
