@@ -81,7 +81,23 @@ try {
   await page.getByText('Demo mode: no AI model').waitFor();
   await shoot('about', true);
 
-  await ask('Write my assignment about supply and demand');
+  // Step 1: the sent message. The request waits until the picture is taken; the reply itself is not changed.
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  const isAsk = (url) => /\/api\/.*(chat|ask)/.test(url.pathname);
+  await page.route(isAsk, async (route) => {
+    if (route.request().method() === 'POST') await held;
+    await route.continue();
+  });
+  const asked = ask('Write my assignment about supply and demand');
+  await page.getByText('TEDDY is typing...').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${OUT}/chat-question.png` });
+  console.log('chat-question.png');
+  release();
+  await asked;
+  await page.unroute(isAsk);
   await shoot('chat-integrity');
   await ask('I am sick and on medication, what about my exam?');
   await shoot('chat-health');

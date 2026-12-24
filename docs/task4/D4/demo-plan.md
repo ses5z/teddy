@@ -1,5 +1,7 @@
 # Live Demo Plan: TEDDY Task 4
 
+**Not used.** The presentation has no live demo (DECISIONS.md, row 23). Slide numbers below refer to an earlier deck.
+
 One speaker, 60-75 seconds, two steps. The spoken text is in `script.md`, slide 4.
 
 ## Before class
