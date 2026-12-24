@@ -20,7 +20,7 @@ Source: KVKK Article 9; GDPR Articles 28 and 44-46; KYS-PL-02 clause 3.1; `deide
 
 ## 4. Can students get around the integrity or health filter?
 
-Yes, they can. Both checks rely on keyword and pattern matching, so different phrasing can bypass them, or a harmless course question such as "What is anxiety disorder?" can be stopped by mistake. Prompt rules serve as a second layer, and instructors remain responsible for course-level enforcement.
+Yes, they can. Both checks rely on keyword and pattern matching, so different phrasing can bypass them, or a harmless course question such as "What is anxiety disorder?" can be stopped by mistake. Prompt rules serve as a second layer. The filter is rule-based for the prototype; a model-based intent check is the next step.
 
 Source: `integrity.ts`; `sensitive.ts`; `D2_prototype_changes.md` (Known limits).
 

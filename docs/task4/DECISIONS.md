@@ -22,3 +22,4 @@ Yusuf approved the plan on 24 Dec 2026 and asked for no further questions. Each 
 | 16 | The demo starts with empty key variables. | `server/.env` may hold keys, and then the screen would differ from the slides. A full rehearsal of the demo path passed in this mode. |
 | 17 | The PPTX uses Arial; the PDF keeps Space Grotesk and Inter. | The Task 3 fonts are missing on most computers and PowerPoint would replace them. |
 | 18 | The teacher dashboard was not built. | Optional in the plan. It needs access control first (gap in D1). |
+| 19 | The integrity check reads the whole message; "solve this question" without a graded-work word or "for me" still passes. | Study Mode exists for such questions, so blocking them would stop normal use. Negated requests ("don't write my essay") also pass. |
