@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="860" viewBox="0 0 860 860" font-family="Helvetica, Arial, sans-serif">
+<title>Wireframe: first-launch consent and usage guidelines</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
+<rect width="860" height="860" fill="#fff"/>
+<text x="430" y="31.95" font-size="17" font-weight="700" text-anchor="middle" fill="#1c3a6c">Wireframe: first-launch consent and usage guidelines</text>
+<rect x="40" y="50" width="360" height="780" rx="34" fill="#f4f6fa" stroke="#14213d" stroke-width="8"/>
+<path d="M44 82a30 30 0 0 1 30-28h292a30 30 0 0 1 30 28v32H44z" fill="#1c3a6c"/>
+<circle cx="74" cy="90" r="12" fill="#f2b705"/>
+<text x="74" y="94.55" font-size="13" font-weight="700" text-anchor="middle" fill="#1c3a6c">T</text>
+<text x="96" y="94.9" font-size="14" font-weight="700" text-anchor="start" fill="#fff">TEDDY</text>
+<rect x="60" y="130" width="320" height="34" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="151.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Türkçe  |  English</text>
+<circle cx="392" cy="147" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="151.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">1</text>
+<rect x="60" y="172" width="320" height="34" rx="8" fill="#fff" stroke="#f4f6fa"/>
+<text x="220" y="193.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1c3a6c">Before we start</text>
+<rect x="60" y="214" width="320" height="46" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="233.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">AI assistant, student project,</text><text x="220" y="249.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">not an official TEDU service, can be wrong</text>
+<circle cx="392" cy="237" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="241.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">2</text>
+<rect x="60" y="268" width="320" height="90" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="293" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">30-day history, can be turned off</text><text x="220" y="309.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Personal details filtered before the AI</text><text x="220" y="325.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Instructors never see questions</text><text x="220" y="341.75" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Health messages never reach the AI</text>
+<circle cx="392" cy="313" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="317.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">3</text>
+<rect x="60" y="366" width="320" height="50" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="387.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Usage guidelines: Do</text><text x="220" y="403.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Learn with hints, check facts, follow course rules</text>
+<circle cx="392" cy="391" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="395.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">4</text>
+<rect x="60" y="424" width="320" height="50" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="445.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Usage guidelines: Don't</text><text x="220" y="461.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">No graded work, others’ data, medical or legal advice</text>
+<rect x="60" y="482" width="320" height="38" rx="8" fill="#e8eff6" stroke="#c5ccd6"/>
+<rect x="60" y="482" width="5" height="38" fill="#f2b705"/>
+<text x="220" y="505.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Either button means you agree</text>
+<circle cx="392" cy="501" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="505.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">5</text>
+<rect x="60" y="528" width="320" height="44" rx="8" fill="#1c3a6c" stroke="#c5ccd6"/>
+<text x="220" y="554.375" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff">Agree and continue</text>
+<circle cx="392" cy="550" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="554.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">6</text>
+<rect x="60" y="580" width="320" height="44" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="606.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Use without history</text>
+<rect x="60" y="632" width="320" height="34" rx="8" fill="#fff" stroke="#f4f6fa"/>
+<text x="220" y="653.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1c3a6c">Privacy policy   ·   About TEDDY</text>
+<circle cx="392" cy="649" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="653.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">7</text>
+<circle cx="450" cy="150" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="154.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">1</text>
+<text x="478" y="154.725" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Language can be changed before reading.</text>
+<circle cx="450" cy="242" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="246.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">2</text>
+<text x="478" y="246.7" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Says it is an AI and can be wrong</text><text x="478" y="264.25" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">(KYS-PL-02 1.2).</text>
+<circle cx="450" cy="334" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="338.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">3</text>
+<text x="478" y="338.70000000000005" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">The same data points as the privacy policy</text><text x="478" y="356.25000000000006" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">(KVKK and GDPR).</text>
+<circle cx="450" cy="426" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="430.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">4</text>
+<text x="478" y="430.70000000000005" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Short do and don’t rules, shown at first</text><text x="478" y="448.25000000000006" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">launch (KYS-PL-02 4.2).</text>
+<circle cx="450" cy="518" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="522.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">5</text>
+<text x="478" y="522.7" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">One combined step: nothing is stored on the</text><text x="478" y="540.25" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">server before a button is pressed.</text>
+<circle cx="450" cy="610" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="614.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">6</text>
+<text x="478" y="614.7" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Both choices record the guidelines version</text><text x="478" y="632.25" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">and the time with the consent record.</text>
+<circle cx="450" cy="702" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="706.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">7</text>
+<text x="478" y="706.725" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Both pages can be read before agreeing.</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1780" viewBox="0 0 1100 1780" font-family="Helvetica, Arial, sans-serif">
+<title>First launch, consent and storage (updated from Task 3)</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
+<rect width="1100" height="1780" fill="#fff"/>
+<text x="550" y="31.95" font-size="17" font-weight="700" text-anchor="middle" fill="#1c3a6c">First launch, consent and storage (updated from Task 3)</text>
+<rect x="350" y="53" width="140" height="44" rx="22" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="79.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Start</text>
+<polyline points="420,97 420,130" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M420 130L535 185L420 240L305 185z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="181.10000000000002" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Consent for</text><text x="420" y="198.00000000000003" font-size="13" font-weight="400" text-anchor="middle" fill="#111">policy 1.1?</text>
+<polyline points="535,185 800,185 800,219" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="590" y="179.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<path d="M691 219h250l-32 72h-250z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="800" y="250.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show data points and</text><text x="800" y="269" font-size="14" font-weight="400" text-anchor="middle" fill="#111">usage guidelines</text>
+<polyline points="800,291 800,339" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M681 339h270l-32 72h-270z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="800" y="370.79999999999995" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Choice: "Agree and continue"</text><text x="800" y="388.99999999999994" font-size="14" font-weight="400" text-anchor="middle" fill="#111">or "Use without history"</text>
+<polyline points="800,411 800,459" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="660" y="459" width="280" height="92" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="800" y="491.7" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Save consent record: choice,</text><text x="800" y="509.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">policy and guidelines version,</text><text x="800" y="528.1" font-size="14" font-weight="400" text-anchor="middle" fill="#111">time. History on only if agreed</text>
+<polyline points="800,551 800,590 420,590" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="420,240 420,624" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="442" y="276.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<path d="M311 624h250l-32 62h-250z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="650.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Student asks</text><text x="420" y="669" font-size="14" font-weight="400" text-anchor="middle" fill="#111">a question</text>
+<polyline points="420,686 420,720" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M420 720L540 775L420 830L300 775z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="762.65" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Health or</text><text x="420" y="779.55" font-size="13" font-weight="400" text-anchor="middle" fill="#111">mental-health</text><text x="420" y="796.4499999999999" font-size="13" font-weight="400" text-anchor="middle" fill="#111">words?</text>
+<polyline points="300,775 130,775 130,839" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="245" y="769.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<path d="M61 839h170l-32 72h-170z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="130" y="870.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show fixed</text><text x="130" y="889" font-size="14" font-weight="400" text-anchor="middle" fill="#111">care reply</text>
+<polyline points="130,911 130,1700 350,1700" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="420,830 420,869" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="440" y="852.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<rect x="300" y="869" width="240" height="62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="904.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Remove personal details</text>
+<polyline points="420,931 420,960" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M420 960L535 1010L420 1060L305 1010z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="1006.0999999999999" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Graded-work</text><text x="420" y="1022.9999999999999" font-size="13" font-weight="400" text-anchor="middle" fill="#111">request?</text>
+<polyline points="535,1010 800,1010 800,1099" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="590" y="1004.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<rect x="680" y="1099" width="240" height="62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="800" y="1125.8000000000002" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Prepare refusal (chat)</text><text x="800" y="1144.0000000000002" font-size="14" font-weight="400" text-anchor="middle" fill="#111">or reminder (Study Mode)</text>
+<polyline points="800,1161 800,1245 544,1245" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="420,1060 420,1099" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="440" y="1082.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<rect x="300" y="1099" width="240" height="62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="1134.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Get AI or prepared answer</text>
+<polyline points="420,1161 420,1214" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M311 1214h250l-32 62h-250z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="1240.8000000000002" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show answer with</text><text x="420" y="1259.0000000000002" font-size="14" font-weight="400" text-anchor="middle" fill="#111">origin label</text>
+<polyline points="420,1276 420,1315" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M420 1315L550 1365L420 1415L290 1365z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="1352.6499999999999" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Family, money or</text><text x="420" y="1369.55" font-size="13" font-weight="400" text-anchor="middle" fill="#111">other person's</text><text x="420" y="1386.4499999999998" font-size="13" font-weight="400" text-anchor="middle" fill="#111">grade?</text>
+<polyline points="550,1365 720,1365 720,1700 490,1700" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="605" y="1359.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<polyline points="420,1415 420,1460" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="442" y="1441.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<path d="M420 1460L530 1505L420 1550L310 1505z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="1501.1" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Chat with</text><text x="420" y="1518" font-size="13" font-weight="400" text-anchor="middle" fill="#111">history on?</text>
+<polyline points="310,1505 230,1505 230,1700 350,1700" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="280" y="1499.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<polyline points="420,1550 420,1589" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="442" y="1574.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<rect x="300" y="1589" width="240" height="62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="1615.8000000000002" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Store de-identified chat</text><text x="420" y="1634.0000000000002" font-size="14" font-weight="400" text-anchor="middle" fill="#111">for 30 days</text>
+<polyline points="420,1651 420,1678" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="350" y="1678" width="140" height="44" rx="22" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="420" y="1704.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">End</text>
+<text x="550" y="1759.2" font-size="12" font-weight="400" text-anchor="middle" fill="#444">A health or mental-health message never reaches the history decision. Both first-launch choices are recorded.</text>
+</svg>
