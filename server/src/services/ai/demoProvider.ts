@@ -45,7 +45,7 @@ function bestFaq(text: string): { entry: FaqEntry; score: number } | null {
 }
 
 function reply(answer: string, label: string, link?: string): ChatResponse {
-  return { answer, source: { label, link }, confident: true, dataSource: 'sample' };
+  return { answer, source: { label, link }, confident: true, model: null, dataSource: 'sample' };
 }
 
 function formatDay(iso: string, language: Language): string {
@@ -114,7 +114,7 @@ async function announcementsReply(language: Language, question: string): Promise
     .slice(0, 5);
   if (!latest.length) {
     const none = { tr: 'Moodle\'da duyuru bulamadım.', en: 'I found no announcements on Moodle.' };
-    return { answer: none[language], source: null, confident: false, dataSource: 'moodle' };
+    return { answer: none[language], source: null, confident: false, model: null, dataSource: 'moodle' };
   }
   const lines = latest.map((item) => `${item.courseCode}: ${item.title} (${formatDay(item.date, language)})`);
   return { ...reply(bullets(header[language], lines), 'Moodle'), dataSource: 'moodle' };
@@ -134,19 +134,19 @@ async function selectedCourseReply(
   if (wantsAnnouncements) {
     const lines = detail.announcements.slice(0, 5).map((item) => item.title);
     const none = { tr: `${detail.code} için duyuru bulamadım.`, en: `I found no announcements for ${detail.code}.` };
-    if (!lines.length) return { answer: none[language], source, confident: false, dataSource };
-    return { answer: bullets(detail.code, lines), source, confident: true, dataSource };
+    if (!lines.length) return { answer: none[language], source, confident: false, model: null, dataSource };
+    return { answer: bullets(detail.code, lines), source, confident: true, model: null, dataSource };
   }
   const week = detail.sections.find((section) => section.isCurrentWeek);
   if (week && (week.summary || week.items.length)) {
     const lines = [week.summary, ...week.items.map((item) => item.name)].filter(Boolean);
-    return { answer: bullets(`${detail.code} – ${week.title}:`, lines), source, confident: true, dataSource };
+    return { answer: bullets(`${detail.code} – ${week.title}:`, lines), source, confident: true, model: null, dataSource };
   }
   const none = {
     tr: `${detail.code} için bu haftaya ait içerik bulamadım.`,
     en: `I found no content for this week in ${detail.code}.`,
   };
-  return { answer: none[language], source, confident: false, dataSource };
+  return { answer: none[language], source, confident: false, model: null, dataSource };
 }
 
 /** Demo answer for "what's on in LIBE 120": the week's section from Moodle, without an LLM. */
@@ -170,7 +170,7 @@ async function courseWeekReply(language: Language, question: string): Promise<Ch
     tr: `Moodle'da ${name} için bu haftaya ait içerik bulamadım.`,
     en: `I found no content for this week in ${name} on Moodle.`,
   };
-  return { answer: none[language], source: { label: 'Moodle', url: matched[0].url }, confident: false, dataSource: 'moodle' };
+  return { answer: none[language], source: { label: 'Moodle', url: matched[0].url }, confident: false, model: null, dataSource: 'moodle' };
 }
 
 function faqReply(entry: FaqEntry, language: Language): ChatResponse {
@@ -203,7 +203,7 @@ export const demoProvider: AiProvider = {
     if (hasAny(text, EVENT_WORDS)) return eventsReply(language);
     if (match) return faqReply(match.entry, language);
 
-    return { answer: TEXT.unsure[language], source: null, confident: false, dataSource: 'sample' };
+    return { answer: TEXT.unsure[language], source: null, confident: false, model: null, dataSource: 'sample' };
   },
 
   async study(request: StudyStartRequest) {

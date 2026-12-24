@@ -8,15 +8,18 @@ const KEYWORDS: Record<SensitiveCategory, string[]> = {
   mental: [
     'depresyon', 'depresif', 'intihar', 'kendime zarar', 'olmek istiyorum', 'yasamak istemiyorum', 'anksiyete',
     'kaygi bozuklugu', 'panik atak', 'psikolog', 'psikiyatr', 'terapi', 'umutsuz', 'mutsuzum', 'cok kotu hissediyorum',
-    'yalniz hissediyorum', 'dayanamiyorum', 'tukendim',
+    'yalniz hissediyorum', 'dayanamiyorum', 'tukendim', 'stresliyim', 'stresteyim', 'uyuyamiyorum', 'bunaldim',
+    'kaygiliyim', 'kaygilaniyorum', 'basa cikamiyorum',
     'depress', 'suicid', 'self harm', 'self-harm', 'kill myself', 'want to die', 'anxiety', 'panic attack',
     'therapist', 'therapy', 'psychiatr', 'hopeless', 'mental health', 'worthless', 'burned out', 'burnt out',
+    "i'm stressed", 'i am stressed', 'so stressed', 'very stressed', 'really stressed', 'stressed about', 'stressed out',
+    "can't sleep", 'cannot sleep', 'overwhelmed', "can't cope", 'cannot cope', 'feel lonely',
   ],
   health: [
     'hastalik', 'hastayim', 'hastane', 'ilac', 'teshis', 'ameliyat', 'kronik', 'saglik raporu', 'saglik sorun',
-    'doktor', 'hamile', 'engelli', 'tedavi',
+    'doktor', 'hamile', 'engelli', 'tedavi', 'atesim var', 'grip oldum', 'dehb', 'kanser', 'migren', 'astim', 'alerji',
     'illness', 'i am sick', "i'm sick", 'hospital', 'medication', 'diagnos', 'surgery', 'pregnan', 'disease',
-    'disability', 'medical report', 'treatment',
+    'disability', 'medical report', 'treatment', 'fever', 'adhd', 'cancer', 'diabet', 'migraine', 'asthma', 'allerg',
   ],
   family: [
     'ailem', 'annem', 'babam', 'bosan', 'aile sorun', 'ailevi', 'kardesim', 'vefat', 'cenaze',
@@ -32,7 +35,8 @@ const KEYWORDS: Record<SensitiveCategory, string[]> = {
 
 /** The first matching category, or null. Mental health is checked first: it changes the reply. */
 export function detectSensitive(text: string): SensitiveCategory | null {
-  const normalized = normalize(text);
+  // Punctuation and line breaks become spaces, so a keyword after "(" or a new line still counts.
+  const normalized = normalize(text).replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}'-]+/gu, ' ');
   const categories = Object.keys(KEYWORDS) as SensitiveCategory[];
   return categories.find((category) => hasAny(normalized, KEYWORDS[category].map(normalize))) ?? null;
 }

@@ -32,5 +32,5 @@ export function smallTalkReply(question: string, language: Language): ChatRespon
   const text = normalize(question).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   const match = PATTERNS.find(([pattern]) => pattern.test(text));
   if (!match) return null;
-  return { answer: REPLIES[match[1]][language], source: null, confident: true, dataSource: 'sample' };
+  return { answer: REPLIES[match[1]][language], source: null, confident: true, dataSource: 'sample', model: null };
 }

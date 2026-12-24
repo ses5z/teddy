@@ -7,6 +7,10 @@ interface PrivacyValue {
   /** null while loading or when the server cannot be reached */
   state: PrivacyState | null;
   needsConsent: boolean;
+  /** true until the first answer from the server */
+  loading: boolean;
+  /** Asks the server again, e.g. after it answered consent_required */
+  reload: () => Promise<void>;
   giveConsent: (choice: ConsentChoice) => Promise<void>;
   updateSettings: (patch: Partial<PrivacySettings>) => Promise<void>;
   exportData: () => Promise<void>;
@@ -18,11 +22,15 @@ const PrivacyContext = createContext<PrivacyValue | null>(null);
 export function PrivacyProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PrivacyState | null>(null);
 
+  const [loading, setLoading] = useState(true);
+
   const reload = useCallback(async () => {
     try {
       setState(await api.privacyState());
     } catch {
       setState(null);
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -75,8 +83,8 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, needsConsent: state?.needsConsent ?? true, giveConsent, updateSettings, exportData, deleteAll }),
-    [state, giveConsent, updateSettings, exportData, deleteAll],
+    () => ({ state, needsConsent: state?.needsConsent ?? true, loading, reload, giveConsent, updateSettings, exportData, deleteAll }),
+    [state, loading, reload, giveConsent, updateSettings, exportData, deleteAll],
   );
 
   return <PrivacyContext.Provider value={value}>{children}</PrivacyContext.Provider>;

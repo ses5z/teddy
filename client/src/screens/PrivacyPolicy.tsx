@@ -12,7 +12,7 @@ interface PolicySection {
 // Draft text written for the demo. Replace it with the team's approved policy before real use.
 const POLICY: Record<Language, { version: string; intro: string; sections: PolicySection[] }> = {
   tr: {
-    version: 'Sürüm 1.0',
+    version: 'Sürüm 1.1',
     intro:
       'TEDDY, TED Üniversitesi öğrencileri için hazırlanmış bir ders projesi demosudur. Bu politika, TEDDY’nin hangi verileri neden kullandığını ve senin hangi seçimlere sahip olduğunu anlatır.',
     sections: [
@@ -22,21 +22,41 @@ const POLICY: Record<Language, { version: string; intro: string; sections: Polic
           'Sohbet mesajların: yalnızca cevap üretmek için. Sohbet geçmişi açıksa 30 gün saklanır, sonra otomatik silinir.',
           'Onay kaydın: rastgele bir kullanıcı kimliği, seçimin, tarih ve politika sürümü.',
           'Kullanım kayıtları: mesaj metni olmadan, takma adla (geri çevrilemeyen bir kimlikle), tarih ve ders bilgisi. 90 gün sonra silinir.',
-          'Moodle verilerin: yalnızca okunur, sunucuda tutulmaz ve kimseyle paylaşılmaz.',
+          'Moodle verilerin: yalnızca okunur. Sunucu bunları kısa süre bellekte tutar; diske yalnızca duyurular için ürettiği önem seviyesini ve tek cümlelik gerekçesini yazar.',
+          'Canlı modda ilgili ders içeriği ve duyurular yapay zekâ sağlayıcısına gönderilir. Duyurulardaki imza blokları, e-posta adresleri ve telefon numaraları gönderilmeden önce silinir.',
         ],
       },
       {
         title: 'Yapay zekâya ne gider',
         items: [
-          'Sorun, yapay zekâ modeline gönderilmeden önce adın, öğrenci numaran, e-posta adresin ve telefon numaran silinir.',
+          'Sohbette ve Ders Modu’nda sorun, yapay zekâ modeline gönderilmeden önce adın, öğrenci numaran, e-posta adresin ve telefon numaran silinir.',
           'Bu silme otomatik bir filtredir ve her biçimi yakalayamayabilir. Gerekmedikçe kişisel bilgi yazma.',
         ],
       },
       {
         title: 'Hassas mesajlar',
         items: [
-          'Sağlık, ruh sağlığı, aile veya maddi durumla ilgili mesajlar cevaplanır ama hiçbir zaman veritabanına veya kayıtlara yazılmaz.',
-          'Zor bir dönemden geçiyorsan TEDDY teşhis koymaz. TEDÜ Psikolojik Danışmanlık Merkezi’ne ve acil durumda 112’ye yönlendirir.',
+          'Sağlık ve ruh sağlığıyla ilgili mesajlar yapay zekâya hiç gönderilmez; hazır bir destek cevabı alır.',
+          'Aile veya maddi durumla ilgili mesajlar kişisel bilgiler silinerek yapay zekâ tarafından cevaplanır.',
+          'Bu mesajların metni veritabanına veya kayıtlara yazılmaz.',
+          'Tespit anahtar kelimelerle yapılır; her mesajı yakalayamayabilir, bazen de bir ders sorusunu hassas sayabilir.',
+          'Zor bir dönemden geçiyorsan TEDDY teşhis koymaz. TEDÜ Öğrenci Gelişim ve Psikolojik Danışma Merkezi’ne (A122, hafta içi 09.00-18.00, başvuru: csc.tedu.edu.tr/en/apply) ve acil durumda 112’ye yönlendirir.',
+        ],
+      },
+      {
+        title: 'Kullanım kuralları',
+        items: [
+          'TEDDY’yi konuları anlamak, ipucu almak ve kendi taslaklarını kontrol etmek için kullan.',
+          'Önemli bilgileri dersin hocasından veya resmî TEDÜ kaynaklarından doğrula; dersinin yapay zekâ kurallarına uy.',
+          'Not verilen çalışmaları TEDDY’ye yazdırma; başkalarının kişisel verilerini yazma.',
+          'Tıbbi, psikolojik veya hukuki konularda TEDDY’ye güvenme.',
+        ],
+      },
+      {
+        title: 'Yapay zekâ etiketi',
+        items: [
+          'Yapay zekânın yazdığı her cevapta “Yapay zekâ üretti” yazısı ve cevabı veren modelin adı görünür.',
+          'Hazır cevaplar (demo modu, selamlaşma, destek, akademik dürüstlük ve kesinti mesajları) “Hazır cevap, yapay zekâ üretmedi” olarak işaretlenir.',
         ],
       },
       {
@@ -68,13 +88,14 @@ const POLICY: Record<Language, { version: string; intro: string; sections: Polic
         items: [
           'Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme ve itiraz etme hakların vardır (6698 sayılı KVKK md. 11; GDPR md. 15-21).',
           'Erişim ve silme hakkını uygulamadaki “Verilerimi indir” ve “Tüm verilerimi sil” düğmeleriyle hemen kullanabilirsin.',
-          'Diğer talepler için veri sorumlusu TED Üniversitesi’dir. Veri koruma sorumlusunun iletişim bilgileri üniversitenin KVKK aydınlatma metninde yer alır.',
+          'Bu prototipte diğer talepleri proje ekibi (Grup 1) yanıtlar.',
+          'Herhangi bir gerçek kullanımdan önce TED Üniversitesi’nin veri sorumlusu rolü ve işlemenin hukuki dayanağı teyit edilmelidir.',
         ],
       },
     ],
   },
   en: {
-    version: 'Version 1.0',
+    version: 'Version 1.1',
     intro:
       'TEDDY is a course project demo for TED University students. This policy explains which data TEDDY uses, why, and which choices you have.',
     sections: [
@@ -84,21 +105,41 @@ const POLICY: Record<Language, { version: string; intro: string; sections: Polic
           'Your chat messages: only to answer you. With chat history on, they are kept for 30 days and then deleted automatically.',
           'Your consent record: a random user id, your choice, the date and the policy version.',
           'Usage logs: no message text, a pseudonym (an id that cannot be traced back), the date and the course. Deleted after 90 days.',
-          'Your Moodle data: read only, not stored on the server and not shared with anyone.',
+          'Your Moodle data: read only. The server holds it in memory for a short time and writes to disk only the importance level and one-sentence reason it produces for announcements.',
+          'In live mode, relevant course content and announcements are sent to the AI provider. Signature blocks, e-mail addresses and phone numbers are removed from announcements first.',
         ],
       },
       {
         title: 'What reaches the AI',
         items: [
-          'Before your question is sent to the AI model, your name, student number, email address and phone number are removed.',
+          'In chat and Study Mode, your name, student number, email address and phone number are removed before your question is sent to the AI model.',
           'This is an automatic filter and may miss some formats. Avoid typing personal details unless needed.',
         ],
       },
       {
         title: 'Sensitive messages',
         items: [
-          'Messages about health, mental health, family or money are answered but never written to the database or logs.',
-          'If you are going through a hard time, TEDDY does not diagnose. It points you to TEDU’s Psychological Counseling Center and, in an emergency, to 112.',
+          'Health and mental-health messages are never sent to the AI. They get a prepared support reply.',
+          'Family and money messages are de-identified and answered by the AI.',
+          'The text of these messages is never written to the database or logs.',
+          'Detection uses keywords: it can miss a message, and it can treat a course question as sensitive.',
+          'If you are going through a hard time, TEDDY does not diagnose. It points you to TEDU’s Student Development and Psychological Counseling Center (room A122, weekdays 09:00-18:00, apply at csc.tedu.edu.tr/en/apply) and, in an emergency, to 112.',
+        ],
+      },
+      {
+        title: 'Usage guidelines',
+        items: [
+          'Use TEDDY to understand topics, get hints and check your own drafts.',
+          'Check important information with your instructor or official TEDU sources, and follow your course’s AI rules.',
+          'Do not ask TEDDY to write graded work, and do not type other people’s personal data.',
+          'Do not rely on TEDDY for medical, psychological or legal advice.',
+        ],
+      },
+      {
+        title: 'AI label',
+        items: [
+          'Every answer written by an AI model says “AI-generated” with the name of the model that answered.',
+          'Prepared answers (demo mode, small talk, support, academic integrity and outage messages) are marked “Prepared answer, not AI-generated”.',
         ],
       },
       {
@@ -130,7 +171,8 @@ const POLICY: Record<Language, { version: string; intro: string; sections: Polic
         items: [
           'You have the right to know whether your data is processed, to request information, and to have it corrected or deleted, and to object (KVKK Law No. 6698, Art. 11; GDPR Art. 15-21).',
           'You can use the rights of access and erasure right away with the “Download my data” and “Delete all my data” buttons.',
-          'For other requests, the data controller is TED University. The data protection officer’s contact details are in the university’s KVKK privacy notice.',
+          'For this prototype, the project team (Group 1) answers other requests.',
+          'Before any real use, TED University’s role as data controller and the legal basis for processing must be confirmed.',
         ],
       },
     ],

@@ -6,6 +6,8 @@ export type DataSource = 'moodle' | 'sample' | 'official';
 export interface HealthResponse {
   status: 'ok';
   aiMode: 'demo' | 'live';
+  /** Configured model in live mode; null in demo mode */
+  aiModel: string | null;
   moodleConfigured: boolean;
 }
 
@@ -48,7 +50,16 @@ export interface ChatSource {
   url?: string;
 }
 
-export interface ChatResponse {
+/** Fixed replies that are given instead of an AI answer */
+export type NoticeKind = 'care' | 'integrity';
+
+/** Which model wrote a text; null means a prepared answer, not AI-generated */
+export interface AnswerOrigin {
+  model: string | null;
+}
+
+export interface ChatResponse extends AnswerOrigin {
+  kind?: NoticeKind;
   answer: string;
   source: ChatSource | null;
   /** false when TEDDY does not know and redirects the student */
@@ -121,31 +132,43 @@ export interface StudyStartRequest {
   courseCode: string;
   question: string;
   language: Language;
+  /** The student's own name, removed from the question before it reaches the AI */
+  userName?: string;
 }
 
-export interface StudyHintResponse {
+export interface StudyHintResponse extends AnswerOrigin {
   hint: string;
   hintNumber: number;
   totalHints: number;
 }
 
-export interface StudyStartResponse extends StudyHintResponse {
+export interface StudySessionResponse extends StudyHintResponse {
+  kind: 'session';
   sessionId: string;
   topic: string;
   homeworkReminder: boolean;
 }
+
+/** A question that gets a fixed reply instead of a study session */
+export interface StudyNoticeResponse extends AnswerOrigin {
+  kind: NoticeKind;
+  message: string;
+  source?: ChatSource;
+}
+
+export type StudyStartResponse = StudySessionResponse | StudyNoticeResponse;
 
 export interface StudyPractice {
   question: string;
   answer: string;
 }
 
-export interface StudyExplanationResponse {
+export interface StudyExplanationResponse extends AnswerOrigin {
   steps: string[];
   practice: StudyPractice | null;
 }
 
-export interface StudyPracticeResponse {
+export interface StudyPracticeResponse extends AnswerOrigin {
   practice: StudyPractice | null;
 }
 
@@ -330,6 +353,9 @@ export interface ConsentRecord {
   /** ISO timestamp */
   timestamp: string;
   policyVersion: string;
+  /** Agreement to the usage guidelines, given together with the choice */
+  guidelinesVersion?: string;
+  guidelinesAcceptedAt?: string;
 }
 
 export interface StoredChatMessage {
@@ -341,6 +367,9 @@ export interface StoredChatMessage {
   source?: ChatSource | null;
   confident?: boolean;
   dataSource?: DataSource;
+  /** Missing on messages stored before origin labels existed */
+  model?: string | null;
+  kind?: NoticeKind;
 }
 
 export interface PrivacyState {
