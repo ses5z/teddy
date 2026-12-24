@@ -17,3 +17,8 @@ Yusuf approved the plan on 24 Dec 2026 and asked for no further questions. Each 
 | 11 | The auditor is replaced by a fresh one with `audit/LESSONS.md`. | Two false FAILs were confirmed (rows 7 and 10). |
 | 12 | The deck is written once as HTML and converted to PDF and to an editable PPTX. | One source keeps both files equal. Antigravity cannot run commands in this mode. |
 | 13 | A prompt rule lets TEDDY comment on a student's own draft without rewriting it. | The guidelines promise this help. |
+| 14 | Audit AG1: repeated do/don't bullet confirmed and rewritten; "nothing is saved" now says "nothing about you". | The server creates a technical salt file at start, without user data. |
+| 15 | Audit AG2: all six FAILs confirmed. Fixed in `D4/`; the raw agent output stays in `antigravity/AG2/`. | "Open Study Mode" opens the course list and does not carry the question over; "meets" was a compliance claim; the About screen lists main rules, not all sources. |
+| 16 | The demo starts with empty key variables. | `server/.env` may hold keys, and then the screen would differ from the slides. A full rehearsal of the demo path passed in this mode. |
+| 17 | The PPTX uses Arial; the PDF keeps Space Grotesk and Inter. | The Task 3 fonts are missing on most computers and PowerPoint would replace them. |
+| 18 | The teacher dashboard was not built. | Optional in the plan. It needs access control first (gap in D1). |

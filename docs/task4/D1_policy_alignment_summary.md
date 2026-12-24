@@ -49,4 +49,4 @@ Clauses, links and check dates are in `sources.md`. "PL-02" means KYS-PL-02; we 
 
 ## Reflection
 
-<!-- Reflection (about 110 words) to be added by the orchestrator. -->
+Aligning TEDDY with TEDU rules, KVKK, GDPR, the EU AI Act and WCAG made our prototype fairer, safer and more effective. We found that health messages could reach the AI provider, so we added a server check that gives a prepared reply and neither sends nor saves them. Stopping graded-work requests before the AI call keeps the work with the student, and labels on new answers show who wrote them. We learned that instructions in a prompt are not enough: a rule that matters needs its own check and its own test. Some duties cannot be closed in code. A provider contract, single sign-on, encryption at rest and an accessibility audit must come before any pilot.
