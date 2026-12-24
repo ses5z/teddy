@@ -13,7 +13,7 @@ TEDDY is a student-built prototype of an AI study assistant, not an official TED
 | Sudenaz Kılıç | KVKK (Law 6698); Board decision 2019/10; KVKK Generative AI Guide (Pub. 113); TEDU clarification text and IT Resources Directive |
 | Beril Ak | GDPR; EU AI Act (amended by Regulation 2026/1744); UNESCO guidance (2023); WCAG 2.2 |
 
-The GDPR reaches non-EU controllers only in the cases in Art. 3(2), and the AI Act has its own territorial test (Art. 2(1)). We use both as design benchmarks. AI Act Art. 50 transparency duties have applied since 2 August 2026. Its Annex III point 3 (education) high-risk duties apply from 2 December 2027. TEDDY does not grade; any assessment feature needs a new classification.
+The GDPR reaches non-EU controllers mainly through Art. 3(2), and the AI Act has its own territorial test (Art. 2(1)). We use both as design benchmarks. AI Act Art. 50 transparency duties have applied since 2 August 2026. Its Annex III point 3 (education) high-risk duties apply from 2 December 2027. TEDDY does not grade; any assessment feature needs a new classification.
 
 ## Compliance
 
@@ -24,7 +24,7 @@ The GDPR reaches non-EU controllers only in the cases in Art. 3(2), and the AI A
 | Transparency | PL-02 1.2; KVKK Art. 10; AI Act Art. 50(1) | Partial: consent screen and privacy page; answers unlabelled; page wrongly said Moodle data is shared with no one | AI answers labelled with model; prepared answers marked; About screen; privacy text corrected; policy 1.1 asks consent again | `/about`; `OriginLabel.tsx`; `/privacy` |
 | Academic integrity | PL-02 4.2; KYS-PL-01, Academic Integrity; KYS-YN-34 | Partial: prompt rule and Study Mode word list only | Check before the AI call redirects graded-work requests to hints and cites TEDU principles; first-launch agreement to usage guidelines | `integrity.ts`; `ConsentScreen.tsx` |
 | Privacy, special data, transfer abroad | KVKK Arts. 4, 6, 9, 12; GDPR Arts. 5, 9, 25; PL-02 3.1 | Partial: consent, 30-day chats, 90-day pseudonymous logs, masking, export and delete. Health messages could reach the AI provider; Study Mode skipped consent | Detected health messages get a fixed care reply, not sent or stored; Study Mode asks consent and de-identifies; names with grades not saved; signatures removed. Transfer contract still missing | `aiService.ts`; `sensitive.ts`; `signature.ts`; `thirdParty.ts` |
-| Inclusivity and accessibility | PL-02 1.3, 4.4; WCAG 2.2 SC 1.4.3, 3.1.1, 4.1.2 | Partial: Turkish and English, high-contrast theme, ARIA labels | Read-aloud button using on-device voices. No formal WCAG or bias audit yet | `ReadAloudButton.tsx`; Settings |
+| Inclusivity and accessibility | PL-02 1.3, 4.4 (bias); WCAG 2.2 SC 1.4.3, 3.1.1, 4.1.2 | Partial: Turkish and English, high-contrast theme, ARIA labels | Read-aloud button using on-device voices. No formal WCAG or bias audit yet | `ReadAloudButton.tsx`; Settings |
 | Human oversight and governance | PL-02 2.2, 7; KYS-YN-48 6(a), 6(d) | Partial: report button, instructors see totals only | AI Committee named as intended governance body, not as approval; contact and limits shown | `/about` |
 
 Detection uses keywords and patterns, so it will miss some messages. Family and money messages still reach the AI after de-identification: KVKK Art. 6(1) does not list them as special categories.
@@ -38,7 +38,7 @@ Detection uses keywords and patterns, so it will miss some messages. Family and 
 | Encryption at rest, approved servers, logged admin access | KVKK Art. 12; GDPR Art. 32 |
 | TEDU single sign-on (our design choice to meet security duties) | KVKK Art. 12; GDPR Art. 32 |
 | IT approval for Moodle tokens and for sending course content outside TEDU (our reading) | IT Resources Directive Arts. 11, 15 |
-| Access control on course totals; suppression of small counts that could identify a student | KVKK Arts. 12, 28(1)(b) |
+| Access control on course totals; hiding small counts that could identify a student | KVKK Art. 12; the Art. 28(1)(b) statistics exemption covers only anonymised data |
 | Breach procedure, 72 hours to the authority | KVKK Art. 12(5), decision 2019/10; GDPR Art. 33 |
 | Data protection impact assessment | GDPR Art. 35; good practice in KVKK Pub. 113 |
 | Pilot evaluation, accessibility testing and AI Committee review (our reading) | PL-02 1.3, 2.2; KYS-YN-48 6(d) |
