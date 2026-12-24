@@ -28,3 +28,6 @@ Yusuf approved the plan on 24 Dec 2026 and asked for no further questions. Each 
 | 22 | The course is shown as TEDU109. | It is the code in the README and on the About screen; the Task 3 files show no course. |
 | 23 | No live demo. Slides 4-6 show prototype screenshots; this replaces the demo parts of rows 16, 20 and 21. | Yusuf's request. The deck has 8 slides and the talk is about 5:45. |
 | 24 | `screenshots.mjs` also takes `chat-question.png`: the request is held until the picture is taken. | The reply comes too fast to show the student message alone. The reply is not changed. |
+| 25 | Slide 3 is a flowchart of the message checks, built from editable PowerPoint shapes; the deck has 9 slides. | Yusuf's request. No separate source in `D2/` is needed. It has 14 shapes, because every requested step is shown. |
+| 26 | The last row of the flowchart runs left to right. | Nine levels do not fit on one slide at 16 pt. ISO 5807 allows this direction. |
+| 27 | No auditor run for the flowchart; the orchestrator checked symbols, Yes/No labels and font size. | Yusuf's decision. |
