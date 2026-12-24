@@ -3,6 +3,8 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { Importance, Language } from '@teddy/shared';
 import type { LlmClient } from '../ai/liveProvider';
+import { deidentify } from '../privacy/deidentify';
+import { announcementForAi } from '../privacy/signature';
 import { isCapped, isRecent, type Level } from './rules';
 
 export interface ClassifiableAnnouncement {
@@ -60,8 +62,8 @@ function userPrompt(item: ClassifiableAnnouncement, today: string): string {
     today,
     posted: item.postedAt,
     course: item.courseCode,
-    title: item.title,
-    message: item.message.slice(0, MAX_MESSAGE_CHARS),
+    title: deidentify(item.title),
+    message: announcementForAi(item.message).slice(0, MAX_MESSAGE_CHARS),
   });
   // Escaped so the text can't close the <data> tag.
   return `<data>${data.replace(/</g, '\\u003c')}</data>`;
@@ -113,7 +115,7 @@ export function createClassifier(options: ClassifierOptions) {
   let lastRoundAt = -Infinity;
 
   const keyOf = (item: ClassifiableAnnouncement) =>
-    `${item.id}:${createHash('sha256').update(`${item.courseCode}\0${item.title}\0${item.message}`).digest('hex')}`;
+    `${item.id}:${createHash('sha256').update(`${item.courseCode}\0${item.title}\0${announcementForAi(item.message)}`).digest('hex')}`;
 
   function save(): void {
     try {
@@ -138,8 +140,8 @@ export function createClassifier(options: ClassifierOptions) {
         const item = queue.shift();
         if (!item) return;
         try {
-          const raw = await client.completeJson({ system: SYSTEM, user: userPrompt(item, today), schema: SCHEMA, noRetry: true });
-          cache.entries[keyOf(item)] = parseReply(raw) ?? { failed: true };
+          const { data } = await client.completeJson({ system: SYSTEM, user: userPrompt(item, today), schema: SCHEMA, noRetry: true });
+          cache.entries[keyOf(item)] = parseReply(data) ?? { failed: true };
           save();
         } catch (error) {
           if (isRateLimit(error)) {

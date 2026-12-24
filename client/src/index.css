@@ -53,6 +53,10 @@ h2 {
 main:focus {
   outline: none;
 }
+/* A step heading that receives focus for screen readers needs no ring. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   * {

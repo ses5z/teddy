@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useProfile } from '../context/ProfileContext';
 import { usePrivacy } from '../context/PrivacyContext';
 import { useSettings } from '../context/SettingsContext';
-import { api } from '../services/api';
+import { ApiError, api } from '../services/api';
 import { remove } from '../services/storage';
 import type { ChatMessage } from '../types';
 
@@ -15,7 +15,7 @@ remove('chat');
 export function useChatState() {
   const { settings, t } = useSettings();
   const { profile } = useProfile();
-  const { state } = usePrivacy();
+  const { state, reload } = usePrivacy();
   // Messages live in memory. Only the server keeps history, and only when the student allowed it.
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [typing, setTyping] = useState(false);
@@ -58,15 +58,19 @@ export function useChatState() {
           dataSource: res.dataSource,
           notSaved: res.saved === false,
           sensitive: res.sensitive,
+          model: res.model,
+          kind: res.kind,
         };
-      } catch {
+      } catch (error) {
+        // Consent is missing or out of date: reading the state again shows the consent step.
+        if (error instanceof ApiError && error.status === 403) void reload();
         await pause;
-        reply = { id: newId(), role: 'assistant', text: t('chat.error'), failed: true };
+        reply = { id: newId(), role: 'assistant', text: t('chat.error'), failed: true, model: null };
       }
       setMessages((prev) => [...prev, reply]);
       setTyping(false);
     },
-    [settings.language, profile?.name, t],
+    [settings.language, profile?.name, t, reload],
   );
 
   // Anonymous: only the rating is sent, and only with "help improve TEDDY" on (checked on the server too).

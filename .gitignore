@@ -17,3 +17,6 @@ client/public/brand/*
 
 # Local privacy store: consents, chat history, logs
 server/.data/
+
+# Antigravity CLI logs hold account details
+docs/task4/antigravity/*.cli.log

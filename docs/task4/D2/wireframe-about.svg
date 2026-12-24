@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="860" viewBox="0 0 860 860" font-family="Helvetica, Arial, sans-serif">
+<title>Wireframe: About TEDDY (/about)</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
+<rect width="860" height="860" fill="#fff"/>
+<text x="430" y="31.95" font-size="17" font-weight="700" text-anchor="middle" fill="#1c3a6c">Wireframe: About TEDDY (/about)</text>
+<rect x="40" y="50" width="360" height="780" rx="34" fill="#f4f6fa" stroke="#14213d" stroke-width="8"/>
+<path d="M44 82a30 30 0 0 1 30-28h292a30 30 0 0 1 30 28v32H44z" fill="#1c3a6c"/>
+<circle cx="74" cy="90" r="12" fill="#f2b705"/>
+<text x="74" y="94.55" font-size="13" font-weight="700" text-anchor="middle" fill="#1c3a6c">T</text>
+<text x="96" y="94.9" font-size="14" font-weight="700" text-anchor="start" fill="#fff">TEDDY</text>
+<rect x="60" y="130" width="320" height="50" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="151.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">About TEDDY</text><text x="220" y="167.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">What it does</text>
+<rect x="60" y="188" width="320" height="54" rx="8" fill="#e8eff6" stroke="#c5ccd6"/>
+<rect x="60" y="188" width="5" height="54" fill="#f2b705"/>
+<text x="220" y="211.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">An AI, not a human; can be wrong.</text><text x="220" y="227.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Course project, not an official TEDU service.</text>
+<circle cx="392" cy="215" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="219.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">1</text>
+<rect x="60" y="250" width="320" height="50" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="271.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Active model and mode</text><text x="220" y="287.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">(read from the server health check)</text>
+<circle cx="392" cy="275" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="279.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">2</text>
+<rect x="60" y="308" width="320" height="50" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="329.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Data sources</text><text x="220" y="345.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Moodle · academic calendar · sample data</text>
+<circle cx="392" cy="333" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="337.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">3</text>
+<rect x="60" y="366" width="320" height="50" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="387.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Limits</text><text x="220" y="403.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">No graded work, diagnosis or legal advice</text>
+<circle cx="392" cy="391" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="395.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">4</text>
+<rect x="60" y="424" width="320" height="44" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="450.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">How to report · Who to contact</text>
+<circle cx="392" cy="446" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="450.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">5</text>
+<rect x="60" y="476" width="320" height="50" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="497.25" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Governance: TEDU AI Committee</text><text x="220" y="513.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">No approval is claimed</text>
+<circle cx="392" cy="501" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="505.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">6</text>
+<rect x="60" y="534" width="320" height="44" rx="8" fill="#fff" stroke="#c5ccd6"/>
+<text x="220" y="560.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1a2330">Rules TEDDY is designed around</text>
+<circle cx="392" cy="556" r="12" fill="#f2b705" stroke="#1c3a6c"/><text x="392" y="560.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">7</text>
+<rect x="60" y="586" width="320" height="34" rx="8" fill="#fff" stroke="#f4f6fa"/>
+<text x="220" y="607.375" font-size="12.5" font-weight="400" text-anchor="middle" fill="#1c3a6c">Privacy policy</text>
+<circle cx="450" cy="150" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="154.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">1</text>
+<text x="478" y="154.725" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Honest identity statement, first on the page.</text>
+<circle cx="450" cy="242" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="246.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">2</text>
+<text x="478" y="246.7" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Demo mode, or live mode with the configured</text><text x="478" y="264.25" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">model name.</text>
+<circle cx="450" cy="334" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="338.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">3</text>
+<text x="478" y="338.70000000000005" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Says where information comes from and</text><text x="478" y="356.25000000000006" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">what is sample data.</text>
+<circle cx="450" cy="426" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="430.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">4</text>
+<text x="478" y="430.725" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">States what TEDDY will not do.</text>
+<circle cx="450" cy="518" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="522.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">5</text>
+<text x="478" y="522.725" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">“Report this answer” and the course team.</text>
+<circle cx="450" cy="610" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="614.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">6</text>
+<text x="478" y="614.7" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">A pilot would be submitted to the Committee</text><text x="478" y="632.25" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">(KYS-PL-02 2.1-2.2, 7; KYS-YN-48 6(1)(a), (d)).</text>
+<circle cx="450" cy="702" r="13" fill="#f2b705" stroke="#1c3a6c"/><text x="450" y="706.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">7</text>
+<text x="478" y="706.725" font-size="13.5" font-weight="400" text-anchor="start" fill="#111">Policy references without claims of approval.</text>
+</svg>

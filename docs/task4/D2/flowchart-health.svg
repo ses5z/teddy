@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="930" viewBox="0 0 1100 930" font-family="Helvetica, Arial, sans-serif">
+<title>Health and mental-health check (chat and Study Mode)</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
+<rect width="1100" height="930" fill="#fff"/>
+<text x="550" y="31.95" font-size="17" font-weight="700" text-anchor="middle" fill="#1c3a6c">Health and mental-health check (chat and Study Mode)</text>
+<rect x="280" y="53" width="140" height="44" rx="22" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="350" y="79.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Start</text>
+<polyline points="350,97 350,129" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M241 129h250l-32 62h-250z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="350" y="155.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Question from chat</text><text x="350" y="174" font-size="14" font-weight="400" text-anchor="middle" fill="#111">or Study Mode</text>
+<polyline points="350,191 350,230" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M350 230L465 285L350 340L235 285z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="350" y="281.1" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Consent for</text><text x="350" y="298" font-size="13" font-weight="400" text-anchor="middle" fill="#111">policy 1.1?</text>
+<polyline points="235,285 130,285 130,374" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="185" y="279.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<path d="M46 374h200l-32 92h-200z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="130" y="406.7" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show consent step;</text><text x="130" y="424.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">question is not</text><text x="130" y="443.09999999999997" font-size="14" font-weight="400" text-anchor="middle" fill="#111">processed</text>
+<polyline points="130,466 130,860 280,860" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="350,340 350,425" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="372" y="376.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<path d="M350 425L470 480L350 535L230 480z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="350" y="467.65000000000003" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Health or</text><text x="350" y="484.55" font-size="13" font-weight="400" text-anchor="middle" fill="#111">mental-health</text><text x="350" y="501.45000000000005" font-size="13" font-weight="400" text-anchor="middle" fill="#111">words?</text>
+<polyline points="470,480 595,480" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="525" y="474.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<path d="M710 425L825 480L710 535L595 480z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="710" y="476.1" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Mental-health</text><text x="710" y="493" font-size="13" font-weight="400" text-anchor="middle" fill="#111">words?</text>
+<polyline points="710,535 710,594" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="732" y="564.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<path d="M616 594h220l-32 92h-220z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="710" y="626.6999999999999" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show support reply:</text><text x="710" y="644.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">counselling centre,</text><text x="710" y="663.0999999999999" font-size="14" font-weight="400" text-anchor="middle" fill="#111">emergency number 112</text>
+<polyline points="825,480 950,480 950,594" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="865" y="474.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<path d="M861 594h210l-32 92h-210z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="950" y="626.6999999999999" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show health reply:</text><text x="950" y="644.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Health Unit, Student</text><text x="950" y="663.0999999999999" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Affairs, 112</text>
+<polyline points="710,686 710,729" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="950,686 950,760 830,760" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="590" y="729" width="240" height="62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="710" y="755.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">No AI call; message text</text><text x="710" y="774" font-size="14" font-weight="400" text-anchor="middle" fill="#111">is not stored</text>
+<polyline points="710,791 710,860 420,860" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="350,535 350,634" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="370" y="574.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<rect x="225" y="634" width="250" height="62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="350" y="660.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Academic-integrity check</text><text x="350" y="679" font-size="14" font-weight="400" text-anchor="middle" fill="#111">and answer</text><path d="M235 634v62M465 634v62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/>
+<polyline points="350,696 350,838" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="280" y="838" width="140" height="44" rx="22" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="350" y="864.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">End</text>
+<text x="550" y="912.2" font-size="12" font-weight="400" text-anchor="middle" fill="#444">The check is keyword based. It runs on the server before any AI provider is called.</text>
+</svg>

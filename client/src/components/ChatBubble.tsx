@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AlertTriangle, Flag, ShieldOff, ThumbsDown, ThumbsUp, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import type { ChatMessage } from '../types';
 import { Button } from './Button';
+import { OriginLabel } from './OriginLabel';
+import { ReadAloudButton } from './ReadAloudButton';
 import { SourceTag } from './SourceTag';
 
 interface ChatBubbleProps {
@@ -68,7 +71,19 @@ export function ChatBubble({ message, onFeedback, onReport }: ChatBubbleProps) {
         </p>
       )}
       <p className="whitespace-pre-wrap">{message.text}</p>
-      {message.source && <SourceTag source={message.source} dataSource={message.dataSource} />}
+      {/* A rule or support link is not a data source, so it gets no data badge. */}
+      {message.source && (
+        <SourceTag source={message.source} dataSource={message.kind ? undefined : message.dataSource} />
+      )}
+      {message.kind === 'integrity' && (
+        <Link
+          to="/study"
+          className="mt-1 inline-flex min-h-11 items-center rounded border border-primary px-4 font-semibold text-primary"
+        >
+          {t('chat.openStudy')}
+        </Link>
+      )}
+      <OriginLabel model={message.model} />
       {message.sensitive && (
         <p className="mt-1 flex items-center gap-1 text-muted">
           <ShieldOff size={14} aria-hidden="true" />
@@ -77,6 +92,7 @@ export function ChatBubble({ message, onFeedback, onReport }: ChatBubbleProps) {
       )}
       {!message.failed && (
         <div className="mt-1 flex flex-wrap items-center gap-1">
+          <ReadAloudButton text={message.text} />
           {feedbackButton('up', ThumbsUp, t('chat.feedbackUp'))}
           {feedbackButton('down', ThumbsDown, t('chat.feedbackDown'))}
           {message.reported ? (

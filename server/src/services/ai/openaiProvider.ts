@@ -20,6 +20,7 @@ export function createOpenAiClient(apiKey: string): LlmClient {
   }
 
   return {
+    model,
     async completeJson({ system, user, schema, noRetry }) {
       let lastError: Error = new Error('No model available');
       for (const name of models) {
@@ -47,10 +48,10 @@ export function createOpenAiClient(apiKey: string): LlmClient {
             }
             throw lastError;
           }
-          const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+          const data = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
           const text = data.choices?.[0]?.message?.content;
           if (!text) throw new Error('LLM returned no text');
-          return JSON.parse(text) as unknown;
+          return { data: JSON.parse(text) as unknown, model: data.model || name };
         } catch (error) {
           if (!(error instanceof Error) || error.name !== 'TimeoutError') throw error;
           lastError = error;

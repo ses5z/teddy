@@ -5,8 +5,18 @@ import type { AiProvider, StudyPlan } from './types';
 
 /** What a vendor file must provide: one JSON completion. */
 export interface LlmClient {
-  /** noRetry: a 429 throws at once, for background work that must not spend quota retrying. */
-  completeJson(request: { system: string; user: string; schema: object; noRetry?: boolean }): Promise<unknown>;
+  /** The configured model, shown on the About screen */
+  model?: string;
+  /**
+   * Returns the reply and the model that actually wrote it (a fallback may answer).
+   * noRetry: a 429 throws at once, for background work that must not spend quota retrying.
+   */
+  completeJson(request: { system: string; user: string; schema: object; noRetry?: boolean }): Promise<LlmReply>;
+}
+
+export interface LlmReply {
+  data: unknown;
+  model: string;
 }
 
 // Source names come from here, not the model, so the label always matches the link.
@@ -33,6 +43,7 @@ function toChatResponse(
   moodleAvailable: boolean,
   language: Language,
   refs: Map<string, ChatSource>,
+  model: string,
 ): ChatResponse {
   const reply = raw as Record<string, unknown>;
   if (!isText(reply?.answer) || typeof reply.confident !== 'boolean') throw new Error('Bad chat reply');
@@ -49,11 +60,12 @@ function toChatResponse(
     answer: reply.answer,
     source,
     confident: reply.confident,
+    model,
     dataSource: usedMoodle || moodleSource ? 'moodle' : link === '/calendar' ? 'official' : 'sample',
   };
 }
 
-function toStudyPlan(raw: unknown): StudyPlan {
+function toStudyPlan(raw: unknown, model: string): StudyPlan {
   const plan = raw as Record<string, unknown>;
   const practice = plan?.practice as Record<string, unknown> | undefined;
   if (!isText(plan?.topic) || !isTextList(plan.hints) || !isTextList(plan.explanation)) {
@@ -61,6 +73,7 @@ function toStudyPlan(raw: unknown): StudyPlan {
   }
   if (!isText(practice?.question) || !isText(practice?.answer)) throw new Error('Bad study plan');
   return {
+    model,
     topic: plan.topic,
     hints: plan.hints.slice(0, 3),
     explanation: plan.explanation,
@@ -78,23 +91,24 @@ export function createLiveProvider(llm: LlmClient): AiProvider {
           source: { label: 'Moodle' },
           confident: true,
           dataSource: 'moodle',
+          model: null,
         };
       }
-      const raw = await llm.completeJson({
+      const { data, model } = await llm.completeJson({
         system: chatSystemPrompt(language),
         user: `<data>${escapeTags(text)}</data>\n<question>${escapeTags(question)}</question>`,
         schema: CHAT_SCHEMA,
       });
-      return toChatResponse(raw, moodleUsed === 'moodle', language, refs);
+      return toChatResponse(data, moodleUsed === 'moodle', language, refs, model);
     },
 
     async study({ courseCode, question, language }: StudyStartRequest) {
-      const raw = await llm.completeJson({
+      const { data, model } = await llm.completeJson({
         system: studySystemPrompt(language),
         user: `<course>${escapeTags(courseCode)}</course>\n<question>${escapeTags(question)}</question>`,
         schema: STUDY_SCHEMA,
       });
-      return toStudyPlan(raw);
+      return toStudyPlan(data, model);
     },
   };
 }

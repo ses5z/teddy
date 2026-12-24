@@ -9,7 +9,7 @@ import { dataRouter } from './routes/data';
 import { moodleRouter } from './routes/moodle';
 import { privacyRouter } from './routes/privacy';
 import { studyRouter } from './routes/study';
-import { aiMode } from './services/ai/aiService';
+import { aiMode, aiModel } from './services/ai/aiService';
 
 // Fixed to match the proxy in client/vite.config.ts; a generic PORT env must not move it.
 const PORT = 3001;
@@ -27,6 +27,7 @@ app.get('/api/health', (_req, res) => {
   const body: HealthResponse = {
     status: 'ok',
     aiMode,
+    aiModel,
     moodleConfigured: Boolean(process.env.MOODLE_URL && process.env.MOODLE_TOKEN),
   };
   res.json(body);

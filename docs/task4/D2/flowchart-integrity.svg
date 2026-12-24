@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="870" viewBox="0 0 1000 870" font-family="Helvetica, Arial, sans-serif">
+<title>Academic-integrity check (chat and Study Mode)</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
+<rect width="1000" height="870" fill="#fff"/>
+<text x="500" y="31.95" font-size="17" font-weight="700" text-anchor="middle" fill="#1c3a6c">Academic-integrity check (chat and Study Mode)</text>
+<rect x="210" y="53" width="140" height="44" rx="22" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="280" y="79.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Start</text>
+<polyline points="280,97 280,129" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M171 129h250l-32 62h-250z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="280" y="155.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Question (consent given,</text><text x="280" y="174" font-size="14" font-weight="400" text-anchor="middle" fill="#111">no health or mental-health words)</text>
+<polyline points="280,191 280,225" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="225" width="240" height="62" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="280" y="251.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Remove name, e-mail,</text><text x="280" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#111">phone and ID numbers</text>
+<polyline points="280,287 280,320" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M280 320L395 370L280 420L165 370z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="280" y="366.1" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Graded-work</text><text x="280" y="383" font-size="13" font-weight="400" text-anchor="middle" fill="#111">request?</text>
+<polyline points="395,370 505,370" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="440" y="364.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<path d="M620 320L735 370L620 420L505 370z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="620" y="366.1" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Asked in</text><text x="620" y="383" font-size="13" font-weight="400" text-anchor="middle" fill="#111">Study Mode?</text>
+<polyline points="620,420 620,484" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="642" y="448.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">Yes</text>
+<path d="M526 484h220l-32 92h-220z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="620" y="516.7" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show integrity reminder;</text><text x="620" y="534.9000000000001" font-size="14" font-weight="400" text-anchor="middle" fill="#111">ask for the concept or</text><text x="620" y="553.1" font-size="14" font-weight="400" text-anchor="middle" fill="#111">problem (no hints yet)</text>
+<polyline points="735,370 860,370 860,484" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="775" y="364.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<path d="M776 484h200l-32 92h-200z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="860" y="516.7" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show refusal, rule link</text><text x="860" y="534.9000000000001" font-size="14" font-weight="400" text-anchor="middle" fill="#111">and Study Mode button</text><text x="860" y="553.1" font-size="14" font-weight="400" text-anchor="middle" fill="#111">(no AI call)</text>
+<polyline points="280,420 280,484" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="300" y="448.55" font-size="13" font-weight="700" text-anchor="middle" fill="#111">No</text>
+<rect x="155" y="484" width="250" height="92" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="280" y="516.7" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Get the answer from the</text><text x="280" y="534.9000000000001" font-size="14" font-weight="400" text-anchor="middle" fill="#111">AI model (prepared answer</text><text x="280" y="553.1" font-size="14" font-weight="400" text-anchor="middle" fill="#111">in demo mode or on outage)</text>
+<polyline points="280,576 280,649" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M171 649h250l-32 62h-250z" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="280" y="675.8" font-size="14" font-weight="400" text-anchor="middle" fill="#111">Show answer or hints</text><text x="280" y="694" font-size="14" font-weight="400" text-anchor="middle" fill="#111">with origin label</text>
+<polyline points="280,711 280,788" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="210" y="788" width="140" height="44" rx="22" fill="#fff" stroke="#1c3a6c" stroke-width="1.8"/><text x="280" y="814.9" font-size="14" font-weight="400" text-anchor="middle" fill="#111">End</text>
+<polyline points="620,576 620,810 350,810" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="860,576 860,810 350,810" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="500" y="852.2" font-size="12" font-weight="400" text-anchor="middle" fill="#444">Storage of chat messages: see the consent flowchart. Study Mode questions are not stored.</text>
+</svg>

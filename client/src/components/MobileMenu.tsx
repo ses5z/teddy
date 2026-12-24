@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Calendar, GraduationCap, Home, LayoutDashboard, Megaphone, Menu, MessageSquare, Settings, X, type LucideIcon } from 'lucide-react';
+import { Calendar, GraduationCap, Home, Info, LayoutDashboard, Megaphone, Menu, MessageSquare, Settings, X, type LucideIcon } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useReadAnnouncements } from '../context/ReadAnnouncementsContext';
 import { useSettings } from '../context/SettingsContext';
@@ -13,6 +13,7 @@ const NAV_ITEMS: { to: string; icon: LucideIcon; label: TKey }[] = [
   { to: '/calendar', icon: Calendar, label: 'nav.calendar' },
   { to: '/dashboard', icon: LayoutDashboard, label: 'nav.dashboard' },
   { to: '/settings', icon: Settings, label: 'nav.settings' },
+  { to: '/about', icon: Info, label: 'about.title' },
 ];
 
 const FOCUSABLE = 'a[href], button:not([disabled])';

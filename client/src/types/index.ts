@@ -1,4 +1,4 @@
-import type { ChatSource, DataSource } from '@teddy/shared';
+import type { ChatSource, DataSource, NoticeKind } from '@teddy/shared';
 import type { Language } from '../i18n';
 
 export type Theme = 'light' | 'dark';
@@ -33,6 +33,9 @@ export interface ChatMessage {
   /** Sensitive topic: the reply shows "This message was not saved." */
   sensitive?: boolean;
   reported?: boolean;
+  /** Model that wrote the answer; null for a prepared answer; missing on old stored messages */
+  model?: string | null;
+  kind?: NoticeKind;
 }
 
 export interface StudyRecord {

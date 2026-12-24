@@ -65,9 +65,11 @@ export function buildDemoStudyPlan({ courseCode, question, language }: StudyStar
       hints: GENERIC.hints.map((hint) => hint[language]),
       explanation: [GENERIC.explanation[language]],
       practice: null,
+      model: null,
     };
   }
   return {
+    model: null,
     topic: match.topic[language],
     hints: match.hints.map((hint) => hint[language]),
     explanation: match.explanation.map((step) => step[language]),

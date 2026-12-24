@@ -65,11 +65,14 @@ export function PrivacyNotice() {
             ))}
           </ul>
           <div className="flex flex-col gap-1">
-            <Link to="/settings#privacy" className="font-semibold text-primary underline">
+            <Link to="/settings#privacy" className="flex min-h-11 items-center font-semibold text-primary underline">
               {t('chat.privacySettings')}
             </Link>
-            <Link to="/privacy" className="font-semibold text-primary underline">
+            <Link to="/privacy" className="flex min-h-11 items-center font-semibold text-primary underline">
               {t('consent.policyLink')}
+            </Link>
+            <Link to="/about" className="flex min-h-11 items-center font-semibold text-primary underline">
+              {t('about.title')}
             </Link>
           </div>
         </div>

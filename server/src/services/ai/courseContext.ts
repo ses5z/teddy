@@ -1,6 +1,8 @@
 import type { ChatSource, CoursePackage, CourseSection, Language } from '@teddy/shared';
 import { packagesForCourse } from '../courseCatalog';
 import { getCoursePackages } from '../coursePackages';
+import { announcementForAi } from '../privacy/signature';
+import { deidentify } from '../privacy/deidentify';
 import { hasAny, normalize } from './textMatch';
 
 // Rough size limit for Moodle data sent to the LLM.
@@ -114,9 +116,10 @@ export async function buildMoodleContext(
       const list = [];
       for (const announcement of item.announcements) {
         const entry = {
-          title: announcement.title,
+          title: deidentify(announcement.title),
           date: announcement.date,
-          text: announcement.text.slice(0, ANNOUNCEMENT_CHARS),
+          // Signatures and contact details are removed before the text is cut to size.
+          text: announcementForAi(announcement.text).slice(0, ANNOUNCEMENT_CHARS),
         };
         if (!fits(entry)) break;
         list.push({
@@ -137,7 +140,7 @@ export async function buildMoodleContext(
       for (const section of candidates) {
         const entry = {
           name: section.name,
-          summary: section.summary,
+          summary: deidentify(section.summary),
           isCurrentWeek: section.isCurrentWeek,
           materials: section.materials.map((material) => `${material.name} (${material.type})`),
         };

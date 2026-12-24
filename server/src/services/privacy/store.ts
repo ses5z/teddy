@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import type {
   ConsentChoice,
   ConsentRecord,
@@ -11,13 +12,17 @@ import type {
 // A small JSON file database. Outside git (see .gitignore) and never sent anywhere.
 // Writes go through a temp file, so a crash cannot leave half a file behind.
 
-export const POLICY_VERSION = '1.0';
+export const POLICY_VERSION = '1.1';
+export const GUIDELINES_VERSION = '1.0';
 export const CHAT_RETENTION_DAYS = 30;
 export const LOG_RETENTION_DAYS = 90;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PURGE_INTERVAL_MS = 60 * 60 * 1000;
 
-const DIR = new URL('../../../.data/', import.meta.url);
+// Tests and demo runs point this elsewhere, so they never touch real data.
+const DIR = process.env.TEDDY_DATA_DIR
+  ? pathToFileURL(`${process.env.TEDDY_DATA_DIR}/`)
+  : new URL('../../../.data/', import.meta.url);
 const FILE = new URL('store.json', DIR);
 const SALT_FILE = new URL('salt', DIR);
 
@@ -134,7 +139,15 @@ export function getSettings(userId: string): PrivacySettings {
 }
 
 export function recordConsent(userId: string, choice: ConsentChoice): ConsentRecord {
-  const record: ConsentRecord = { userId, choice, timestamp: new Date().toISOString(), policyVersion: POLICY_VERSION };
+  const timestamp = new Date().toISOString();
+  const record: ConsentRecord = {
+    userId,
+    choice,
+    timestamp,
+    policyVersion: POLICY_VERSION,
+    guidelinesVersion: GUIDELINES_VERSION,
+    guidelinesAcceptedAt: timestamp,
+  };
   const user = (db.users[userId] ??= { consents: [], settings: { ...DEFAULT_SETTINGS }, chats: [] });
   user.consents.push(record);
   user.settings.chatHistory = choice === 'history';

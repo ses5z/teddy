@@ -13,10 +13,13 @@ export function createAnthropicClient(apiKey: string): LlmClient {
     timeout: 20_000,
   });
 
+  const model = process.env.AI_MODEL || DEFAULT_MODEL;
+
   return {
+    model,
     async completeJson({ system, user, schema, noRetry }) {
       const response = await client.beta.messages.create({
-        model: process.env.AI_MODEL || DEFAULT_MODEL,
+        model,
         max_tokens: 16000,
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
@@ -31,7 +34,8 @@ export function createAnthropicClient(apiKey: string): LlmClient {
       }
       const block = message.content.find((item) => item.type === 'text');
       if (!block || block.type !== 'text') throw new Error('LLM returned no text');
-      return JSON.parse(block.text) as unknown;
+      // A server-side fallback may answer, so the label uses the model named in the response.
+      return { data: JSON.parse(block.text) as unknown, model: message.model || model };
     },
   };
 }

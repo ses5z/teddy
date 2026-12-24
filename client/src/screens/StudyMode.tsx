@@ -1,21 +1,32 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import type { CourseListItem, DataSource, StudyPractice, StudySample, StudyStartResponse } from '@teddy/shared';
+import type {
+  CourseListItem,
+  DataSource,
+  StudyNoticeResponse,
+  StudyPractice,
+  StudySample,
+  StudySessionResponse,
+} from '@teddy/shared';
 import { courses } from '@teddy/shared/data';
 import { AlertTriangle, Check, Lightbulb } from 'lucide-react';
 import { Button } from '../components/Button';
-import { DataSourceBadge } from '../components/SourceTag';
+import { ConsentScreen } from '../components/ConsentScreen';
+import { OriginLabel } from '../components/OriginLabel';
+import { ReadAloudButton } from '../components/ReadAloudButton';
+import { DataSourceBadge, SourceTag } from '../components/SourceTag';
+import { usePrivacy } from '../context/PrivacyContext';
 import { useProfile } from '../context/ProfileContext';
 import { useSettings } from '../context/SettingsContext';
 import { useStudyStats } from '../hooks/useStudyStats';
-import { api } from '../services/api';
+import { ApiError, api } from '../services/api';
 
 const CARD = 'border-l-4 border-primary py-1 pl-4';
 const ROW = 'min-h-11 w-full cursor-pointer border-b border-border py-3 text-left transition-colors hover:bg-tint';
 
 /** Active question state: hints, then explanation and/or practice. */
 interface Session {
-  start: StudyStartResponse;
+  start: StudySessionResponse;
   question: string;
   hints: string[];
   steps: string[] | null;
@@ -27,6 +38,9 @@ export function StudyMode() {
   const { t, settings } = useSettings();
   const { addRecord } = useStudyStats();
   const { profile } = useProfile();
+  const { state, reload } = usePrivacy();
+  // A care or integrity reply takes the place of a session.
+  const [notice, setNotice] = useState<(StudyNoticeResponse & { question: string }) | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
   // The course page opens hints with ?course=CODE.
   const courseCode = searchParams.get('course');
@@ -86,8 +100,10 @@ export function StudyMode() {
     setError(false);
     try {
       await action();
-    } catch {
-      setError(true);
+    } catch (failure) {
+      // Consent is missing or out of date: reading the state again shows the consent step.
+      if (failure instanceof ApiError && failure.status === 403) void reload();
+      else setError(true);
     } finally {
       setBusy(false);
     }
@@ -95,6 +111,7 @@ export function StudyMode() {
 
   const reset = () => {
     setSession(null);
+    setNotice(null);
     setDraft('');
     setConfirming(false);
     setAnswerShown(false);
@@ -103,7 +120,8 @@ export function StudyMode() {
 
   const ask = (question: string) =>
     run(async () => {
-      const start = await api.studyStart({ courseCode: courseCode!, question, language: lang });
+      const start = await api.studyStart({ courseCode: courseCode!, question, language: lang, userName: profile?.name });
+      if (start.kind !== 'session') return setNotice({ ...start, question });
       setSession({ start, question, hints: [start.hint], steps: null, practice: null, finished: false });
     });
 
@@ -152,6 +170,8 @@ export function StudyMode() {
     </p>
   );
 
+  if (state?.needsConsent) return <ConsentScreen />;
+
   // Step 1: course
   if (!courseCode) {
     return (
@@ -171,6 +191,28 @@ export function StudyMode() {
             </li>
           ))}
         </ul>
+      </div>
+    );
+  }
+
+  if (notice) {
+    return (
+      <div className="flex flex-col gap-4">
+        <h1 className="text-2xl font-bold">
+          {t('study.title')} · {courseCode}
+        </h1>
+        <p className="font-semibold">{t('study.yourQuestion', { question: notice.question })}</p>
+        <div role="status" className={CARD}>
+          <h2 className="font-semibold">{t(notice.kind === 'care' ? 'study.careTitle' : 'study.integrityTitle')}</h2>
+          <p>{notice.message}</p>
+          {notice.source && <SourceTag source={notice.source} />}
+          {notice.kind === 'care' && <p className="mt-1 text-muted">{t('chat.notSaved')}</p>}
+          <OriginLabel model={notice.model} />
+          <ReadAloudButton text={notice.message} />
+        </div>
+        <div>
+          <Button onClick={reset}>{t('study.newQuestion')}</Button>
+        </div>
       </div>
     );
   }
@@ -254,6 +296,8 @@ export function StudyMode() {
             <li key={index} className={CARD}>
               <h2 className="font-semibold">{t('study.hintTitle', { current: index + 1, total: start.totalHints })}</h2>
               <p>{hint}</p>
+              <OriginLabel model={start.model} />
+              <ReadAloudButton text={hint} />
             </li>
           ))}
         </ol>
@@ -266,6 +310,8 @@ export function StudyMode() {
                 <li key={index}>{step}</li>
               ))}
             </ol>
+            <OriginLabel model={start.model} />
+            <ReadAloudButton text={steps.join(' ')} />
           </section>
         )}
 
@@ -282,6 +328,7 @@ export function StudyMode() {
                 {t('study.showAnswer')}
               </Button>
             )}
+            <OriginLabel model={start.model} />
           </section>
         )}
       </div>

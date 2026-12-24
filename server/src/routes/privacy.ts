@@ -43,7 +43,8 @@ privacyRouter.get('/state', (req, res) => {
 privacyRouter.post('/consent', (req, res) => {
   const userId = userIdFrom(req);
   const choice = req.body?.choice as ConsentChoice;
-  if (!userId || (choice !== 'history' && choice !== 'no_history')) {
+  // Both choices include agreeing to the usage guidelines.
+  if (!userId || (choice !== 'history' && choice !== 'no_history') || req.body?.acceptGuidelines !== true) {
     res.status(400).json({ error: 'invalid_request' });
     return;
   }
@@ -87,6 +88,12 @@ privacyRouter.delete('/data', (req, res) => {
 
 // A report is an explicit request, so it is stored even with "help improve" off. It has no user id.
 privacyRouter.post('/report', (req, res) => {
+  // Nothing is stored before the student has agreed at first launch.
+  const userId = userIdFrom(req);
+  if (!userId || !currentConsent(userId)) {
+    res.status(403).json({ error: 'consent_required' });
+    return;
+  }
   const { answer, reason } = req.body ?? {};
   if (typeof answer !== 'string' || !answer.trim() || answer.length > MAX_REPORT_LENGTH) {
     res.status(400).json({ error: 'invalid_request' });

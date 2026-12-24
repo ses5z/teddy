@@ -6,6 +6,8 @@ export interface StudyPlan {
   hints: string[];
   explanation: string[];
   practice: StudyPractice | null;
+  /** The model that wrote the plan; null for a prepared plan */
+  model: string | null;
 }
 
 /** Every AI backend (demo or live LLM) implements this. */
